@@ -1,0 +1,1257 @@
+<!--
+Updated single-file HTML/CSS/JS clone: NAVBAR is now full-width across the page while the rest of the site remains boxed.
+- The `.topbar` is moved outside the `.site-box` so it spans 100% of the viewport; its inner content remains centered to the boxed width.
+- All other site content stays inside the boxed `.site-box` container.
+To preview: open the file in the canvas editor or save/open in a browser.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galib Abdullah — Portfolio (boxed, full-width nav)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    body {
+      cursor: none;
+    }
+    .custom-cursor-outer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      background: rgba(255,140,0,0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2147483647;
+      transition: background 0.2s;
+      will-change: transform;
+      mix-blend-mode: lighten;
+    }
+    .custom-cursor-inner {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      background: #ffd400;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2147483647;
+      box-shadow: 0 0 8px rgba(255,140,0,0.18);
+      will-change: transform;
+      mix-blend-mode: lighten;
+    }
+    :root{
+      --page-bg:#0b0b0c;          /* visible page background outside the boxed area */
+      --bg:#050505;              /* boxed area background */
+      --muted:#9a9a9a;           /* muted text */
+      --accent:#ffd400;         /* bright yellow accent */
+      --white:#ffffff;
+      --thin:#f8f8f8;
+      --maxw:1160px;            /* boxed width */
+      --section-pad:90px;
+      --card-shadow: 0 12px 30px rgba(2,6,12,0.35);
+      --transition: 220ms ease;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:var(--white);background:var(--page-bg);-webkit-font-smoothing:antialiased;line-height:1.4}
+    a{color:inherit;text-decoration:none}
+
+    /* Full-width topbar (spans entire viewport) */
+    .topbar{
+  width:100vw;
+  left:0;
+  background:var(--thin);
+  color:#111;
+  padding:8px 0;
+  font-size:13px;
+  box-shadow:0 8px 20px rgba(2,6,12,0.25);
+  position:fixed;
+  top:0;
+  z-index:2147483647;
+    }
+    .topbar .inner{display:flex;align-items:center;justify-content:center;gap:28px;max-width:var(--maxw);margin:0 auto;padding:0 20px;position:relative}
+    .topbar a{ font-family:'Oswald', 'Playfair Display', sans-serif;font-size:1rem; color:#111;opacity:0.95;text-transform:lowercase;letter-spacing:1px;font-weight:600}
+    .topbar .icons{position:absolute;right:20px;top:8px;display:flex;gap:10px}
+    .topbar .icons a{opacity:0.95}
+
+    /* The boxed wrapper that contains the rest of the site */
+  .site-box{max-width:var(--maxw);margin:0 auto 28px;background:transparent;box-shadow:none;border-radius:6px;overflow:hidden}
+    .inner-wrap{padding:0}
+
+    /* Container used for internal width control (keeps content aligned inside the boxed layout) */
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+    /* Header spacer so hero sits below the topbar inside the boxed area */
+    header{position:relative}
+
+    /* HERO */
+    .hero{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:20px 0 12px;position:relative}
+    .hero .inner{text-align:center;max-width:900px;margin:0 auto;padding:0 20px}
+    .hero h1{font-family:'Oswald', 'Playfair Display', sans-serif;font-size:72px;line-height:0.95;margin:0 0 12px;margin-top:500px;font-weight:700;color:#fff}
+    .hero h1 .accent{display:block;font-size:40px;font-family:'Playfair Display';font-weight:700;color:var(--accent)}
+    .hero p{margin:0;color:var(--muted);font-size:20px}
+
+    /* PROJECTS (static black rows; headings yellow, paragraphs white, button yellow) */
+    .projects{margin-top:50px}
+    .proj{display:block;padding:var(--section-pad) 0;background:transparent;color:var(--white)}
+    .proj.light, .proj.pale{background:transparent;color:var(--white)}
+
+    /* inner-row kept at boxed width inside site-box */
+    .proj .inner-row{display:grid;grid-template-columns:1fr 520px;align-items:center;gap:40px;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    .proj .copy{padding:40px 0}
+    /* heading yellow */
+    .proj h3{font-size:20px;margin:0 0 18px;font-weight:700;color:var(--accent)}
+    /* paragraph white */
+    .proj p{color:var(--white);opacity:0.95}
+
+    /* button: yellow filled with dark text */
+    .more-btn{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:6px;border:0;background:var(--accent);color:#111;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,0.25);transition:transform var(--transition)}
+    .more-btn:active{transform:translateY(1px)}
+    .more-btn .arrow{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,0.12);text-align:center;line-height:12px}
+
+    .media{display:block}
+    .frame{background:var(--white);border-radius:6px;padding:18px;box-shadow:var(--card-shadow);display:block}
+    .frame img{display:block;max-width:100%;height:auto;border-radius:4px}
+
+    /* Footer area */
+    .footer-wrap{background:linear-gradient(to top, rgba(0,0,0,0.85), transparent);padding-top:28px}
+    footer.footer{padding:50px 0 60px}
+    .custom-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      font-family:'Oswald', 'Playfair Display', sans-serif;
+    }
+    .footer-email {
+      font-weight: 800;
+      color: #fff;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+       font-family:'Oswald', 'Playfair Display', sans-serif;
+        margin-bottom:8px;
+    }
+    .footer-phone {
+      font-weight: 800;
+      color: #ffd400;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      margin-left:233px;
+      margin-bottom:8px;
+       font-family:'Oswald', 'Playfair Display', sans-serif;
+    }
+    .cv-btn {
+      background:#ffd400;
+      color: #000;
+      padding: 10px 28px;
+      border-radius: 24px;
+      font-weight: 700;
+      border: 0;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s, color 0.2s;
+       margin-bottom: 8px;
+        font-family:'Oswald', 'Playfair Display', sans-serif;
+    }
+    .cv-btn:hover {
+      background: #ffd400;
+      color: #000;
+      
+    }
+    .footer-center-text {
+      text-align: center;
+      margin: 18px 0 0 0;
+      
+      
+      
+    }
+    .footer-copyright {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 30px;
+      
+    }
+    /*.footer-email-center {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }*/
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 20px;
+      margin-bottom: -50px;
+    }
+    .footer-icon {
+      width: 36px;
+      height: 36px;
+      filter: grayscale(100%) brightness(1.8);
+      opacity: 0.7;
+      transition: opacity 0.2s, filter 0.2s;
+    }
+    .footer-socials a:hover .footer-icon {
+      opacity: 1;
+      filter: none;
+    }
+    #goTopBtn {
+      position: fixed;
+      right: 32px;
+      bottom: 32px;
+  z-index: 2147483646;
+      background: #ffd400;
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      font-size: 1.6rem;
+      cursor: pointer;
+      display: none;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    #goTopBtn:hover {
+      background: #fff;
+      color: #ffd400;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.28);
+    }
+.scroll-down-btn {
+      margin-top: 180px;
+      
+  background: #ffd400;
+  color: #111;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  z-index: 1000;
+    }
+    .scroll-down-btn:hover {
+      background: #fff;
+      color: #ffd400;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.28);
+    }
+.dropdown-section {
+      background: #111;
+      border-radius: 8px;
+      margin-top: 32px;
+      padding: 32px 28px 32px 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .dropdown-content {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .dropdown-left {
+  flex: 1;
+  min-width: 220px;
+  max-width: 320px;
+  height: 260px;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .dropdown-right {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+      background: #181818;
+      border-radius: 8px;
+      padding: 18px 12px 18px 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+   margin-top: 18px;
+      overflow-y: auto;
+    }
+    .playlist-header {
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .video-playlist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+  max-height: 249px;
+      overflow-y: auto;
+    }
+    .playlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      margin-bottom: 4px;
+      color: #fff;
+      background: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .playlist-item.active {
+      background: #222;
+      color: #ffd400;
+      font-weight: 700;
+    }
+    .playlist-item:hover {
+      background: #333;
+      color: #ffd400;
+    }
+    .duration {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-left: 12px;
+      opacity: 0.7;
+    }
+    .video-player {
+      margin-top: 18px;
+      margin-bottom: 0;
+      width: 100%;
+      min-height: 315px;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.7);
+      z-index: 9998;
+      display: block;
+    }
+    .modal-section {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #111;
+      border-radius: 12px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.65);
+      z-index: 9999;
+      width: 90vw;
+      max-width: 980px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 38px 32px 32px 32px;
+      display: block;
+      animation: modalFadeIn 0.25s;
+    }
+    /* Animated background styles (integrated) */
+    .animated-bg{
+      position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background:linear-gradient(135deg,#1a1a1a 0%,#0a0a0a 100%);
+    }
+    .grid-lines{position:absolute;width:100%;height:100%;background-image:linear-gradient(rgba(255,204,0,0.03) 1px, transparent 1px),linear-gradient(90deg, rgba(255,204,0,0.03) 1px, transparent 1px);background-size:50px 50px;animation:gridMove 20s linear infinite}
+    @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(50px,50px)}}
+    .keyframe{position:absolute;width:10px;height:10px;background:rgba(255, 242, 0, 0.6);border-radius:2px;box-shadow:0 0 10px rgba(255,204,0,0.4)}
+    .keyframe1{top:25%;left:20%;animation:blink 2s ease-in-out infinite}
+    .keyframe2{top:55%;right:25%;animation:blink 2.5s ease-in-out infinite;animation-delay:0.5s}
+    .keyframe3{bottom:20%;left:40%;animation:blink 2.2s ease-in-out infinite;animation-delay:1s}
+    @keyframes blink{0%,100%{opacity:0.3;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+    .timeline{position:absolute;bottom:0;left:0;width:100%;height:3px;background:rgba(255,204,0,0.1)}
+    .playhead{position:absolute;width:3px;height:100%;background:rgba(255,204,0,0.8);box-shadow:0 0 10px rgba(255,204,0,0.6);animation:playheadMove 10s linear infinite}
+    @keyframes playheadMove{0%{left:0}100%{left:100%}}
+    /* ensure site content sits above the animated background */
+    .site-box{position:relative;z-index:1}
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translate(-50%, -60%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 28px;
+      font-size: 2.2rem;
+      color: #fff;
+      cursor: pointer;
+      z-index: 10000;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .modal-close:hover {
+      color: #ffd400;
+    }
+    .modal-flex-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .modal-description-full {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+    .modal-video-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: flex-start;
+      width: 100%;
+    
+     
+    }
+    .modal-video-row .video-player {
+      flex: 2;
+      min-width: 320px;
+      max-width: 600px;
+    
+    }
+    .modal-video-row .dropdown-right {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    
+    }
+    /* floating social section (right-center) 
+    .floating-socials{position:fixed;top:50%;transform:translateY(-50%);right:max(24px,calc((100% - var(--maxw))/2 - 36px));display:flex;flex-direction:column;gap:10px;z-index:1100}
+    .floating-socials a{width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);color:var(--muted);font-weight:700;text-decoration:none;box-shadow:0 8px 18px rgba(0,0,0,0.25)}
+    .floating-socials a:hover{background:var(--accent);color:#111}*/
+
+    /* hide floating socials on small screens to preserve space 
+    @media (max-width:700px){
+      .floating-socials{display:none}
+    }*/
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .proj .inner-row{grid-template-columns:1fr 420px}
+    }
+    @media (max-width:1240px) {
+      .custom-footer-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+      }
+      .footer-contact {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+      .footer-email {
+        margin-bottom: 8px;
+        text-align: center;
+      }
+      .footer-phone {
+        margin-bottom: 8px;
+        margin-left: 0;
+        text-align: center;
+      }
+      .cv-btn {
+        margin-bottom: 12px;
+        margin-top: 0;
+        align-self: center;
+      }
+    }
+    @media (max-width:900px){
+      .hero h1{font-size:44px}
+      .hero h1 .accent{font-size:22px}
+      .topbar .inner{gap:18px}
+      .footer-row{flex-direction:column;text-align:center}
+      .footer-left,.footer-center{order:unset}
+      .proj .inner-row{grid-template-columns:1fr}
+      .proj .copy{text-align:left;padding:24px 0}
+      .proj .frame{margin:20px auto 0}
+      .more-btn{padding:10px 18px}
+      .site-box{margin:18px}
+    }
+
+    @media (max-width:480px){
+      .topbar{padding:6px 0}
+      .topbar .icons{display:none}
+      .hero h1{font-size:36px}
+      .hero p{font-size:16px}
+      .cv-btn{padding:7px 12px;font-size:13px}
+    }
+    /* Modal responsive for ≤650px */
+    /* Contact modal: stack into a centered column when viewport is <=1052px */
+    @media (max-width:1052px) {
+      /* make the contact modal content vertical and centered */
+      #modal-contact .dropdown-content {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+      }
+      /* description and form area should take full available width */
+      #modal-contact .modal-description-full,
+      #modal-contact .modal-video-row {
+        flex: 0 0 auto;
+        width: 100% !important;
+        max-width: 720px !important;
+        min-width: 0 !important;
+      }
+      /* center text in the description for better presentation */
+      #modal-contact .modal-description-full { text-align: center; }
+      /* center the social icons inside the modal */
+      #modal-contact .footer-socials { justify-content: center !important; margin-top: 12px; }
+      /* make the form responsive: full width up to the modal padding */
+      #modal-contact form { min-width: 0 !important; width: 100% !important; max-width: 720px !important; }
+      /* ensure the video/form wrapper centers its inner card */
+      #modal-contact .modal-video-row > div { margin: 0 auto; width: 100%; }
+    }
+    @media (max-width:650px) {
+      .modal-section {
+        width: 100vw;
+        max-width: 100vw;
+        min-width: 0;
+        left: 50%;
+        top: 0;
+        transform: translate(-50%, 0);
+        border-radius: 0;
+        max-height: 100vh;
+        height: 100vh;
+        padding: 18px 8px 8px 8px;
+        overflow-y: auto;
+      }
+      .dropdown-content {
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .modal-description-full {
+        margin-bottom: 12px;
+        font-size: 1rem;
+        max-height: 70px;
+        overflow: hidden;
+        position: relative;
+      }
+      .modal-description-full.expanded {
+        max-height: none;
+      }
+      .modal-close {
+        font-size: 2.8rem;
+        top: 30px;
+        right: 12px;
+      }
+      .modal-video-row {
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .video-player, .dropdown-right {
+        max-width: 100%;
+        min-width: 0;
+      }
+      .playlist-header {
+        font-size: 1rem;
+      }
+      .playlist-item {
+        font-size: 0.95rem;
+        padding: 10px 8px;
+      }
+    }
+
+    /* For small screens (≤670px) show only: heading "Contact", social icons and the form.
+       Hide other description pieces (email, phone, CV link) so the modal is concise. */
+    @media (max-width:670px) {
+      /* Ensure the form card is visible and full-width */
+      #modal-contact .modal-video-row > div { display: block !important; width: 100% !important; max-width: 720px !important; }
+      #modal-contact form { width: 100% !important; min-width: 0 !important; }
+
+      /* Hide paragraph contact details and CV area inside the description, keep only the H2 and socials */
+      #modal-contact .modal-description-full p { display: none !important; }
+      /* hide the CV wrapper (first div after paragraphs) */
+      #modal-contact .modal-description-full > div:first-of-type { display: none !important; }
+      /* ensure the socials wrapper (last div) remains visible */
+      #modal-contact .modal-description-full > div:last-of-type { display: block !important; }
+      /* ensure the H2 heading remains visible and centered */
+      #modal-contact .modal-description-full h2 { display: block !important; text-align: center !important; margin-bottom: 12px !important; }
+      /* center the social icons */
+      #modal-contact .modal-description-full .footer-socials { justify-content: center !important; display: flex !important; }
+
+      /* reduce gaps so the compact layout feels tighter */
+      #modal-contact .dropdown-content { gap: 12px !important; align-items: center !important; }
+    }
+
+    /* Override for contact modal at ≤650px: keep it centered and fully visible
+       without changing other modals. This ensures the contact card isn't clipped
+       on small devices (centers, constrains width, and allows scrolling). */
+    @media (max-width:650px) {
+      #modal-contact.modal-section {
+        /* size & position */
+        width: calc(100vw - 24px) !important;
+        max-width: 720px !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        /* keep some rounding so it reads like a dialog */
+        border-radius: 12px !important;
+        /* allow internal scrolling but limit height so the dialog fits */
+        max-height: 90vh !important;
+        height: auto !important;
+        padding: 18px 14px !important;
+        overflow-y: auto !important;
+        /* ensure contact modal sits above the topbar which has a very large z-index */
+        z-index: 2147483650 !important;
+      }
+      /* move the close button inside the visible area */
+      #modal-contact .modal-close {
+        top: 10px !important;
+        right: 12px !important;
+        font-size: 2.2rem !important;
+      }
+      /* make sure the content stacks and centers nicely */
+      #modal-contact .dropdown-content {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+      }
+      /* ensure the description text doesn't overflow */
+      #modal-contact .modal-description-full { width: 100% !important; text-align: center !important; }
+      /* bring the overlay above the topbar as well so the modal appears unobstructed */
+      #modal-contact-overlay { z-index: 2147483649 !important; }
+    }
+
+    /* At very small screens (≤500px) show only: H2 "Contact", the intro paragraph,
+       and the contact form. Hide email/phone, CV button and social icons. */
+    @media (max-width:500px) {
+      /* stack center */
+      #modal-contact .dropdown-content { flex-direction: column !important; align-items: center !important; gap: 10px !important; }
+
+      /* Heading: visible and centered */
+      #modal-contact .modal-description-full h2 { display: block !important; text-align: center !important; margin-bottom: 8px !important; }
+
+      /* Hide all description paragraphs by default, then reveal only the first (intro) paragraph */
+      #modal-contact .modal-description-full p { display: none !important; }
+      #modal-contact .modal-description-full p:first-of-type { display: block !important; text-align: center !important; margin-bottom: 12px !important; }
+
+      /* Hide CV wrapper and social icons container inside the description */
+      #modal-contact .modal-description-full > div:first-of-type { display: none !important; }
+      #modal-contact .modal-description-full > div:last-of-type { display: none !important; }
+
+      /* Ensure the form card is visible and full width */
+      #modal-contact .modal-video-row > div { display: block !important; width: 100% !important; max-width: 720px !important; margin: 0 auto !important; }
+      #modal-contact form { width: 100% !important; min-width: 0 !important; }
+
+      /* Keep close button reachable */
+      #modal-contact .modal-close { top: 8px !important; right: 10px !important; }
+
+      /* ensure contact modal and overlay remain above topbar */
+      #modal-contact { z-index: 2147483650 !important; }
+      #modal-contact-overlay { z-index: 2147483649 !important; }
+    }
+
+    /* scroll-based footer shadow overlay that only appears when footer is visible */
+    .animated-bg::after{
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 460px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.75) 100%);
+      pointer-events: none;
+      z-index: 0; /* keep below .site-box (z-index:1) */
+      mix-blend-mode: multiply;
+      opacity: 0; /* initially hidden */
+      transition: opacity 0.3s ease;
+    }
+    
+    /* Show shadow when footer is visible */
+    .animated-bg.footer-visible::after {
+      opacity: 1;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-outer"></div>
+  <div class="custom-cursor-inner"></div>
+  <!-- Animated background (added) -->
+  <div class="animated-bg" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <div class="keyframe keyframe1"></div>
+    <div class="keyframe keyframe2"></div>
+    <div class="keyframe keyframe3"></div>
+    <div class="timeline"><div class="playhead"></div></div>
+  </div>
+  <!-- Full-width topbar (keeps inner centered to boxed width) -->
+  <div class="topbar">
+    <div class="inner">
+      <a href="#">home</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+      
+    </div>
+  </div>
+    </div>
+  </div>
+
+
+
+  <div class="site-box">
+    <div class="inner-wrap">
+
+      <header></header>
+
+      <main>
+        <section class="hero">
+          <div style="position:relative;width:100%;">
+  <!-- Top left monkey video 
+  <video autoplay loop muted playsinline style="position:absolute;top:0;left:0;width:200px;height:auto;z-index:2;" src="video/monkey.webm"></video>-->
+  <!-- Bottom right meditating monkey video 
+  <video autoplay loop muted playsinline style="position:absolute;bottom:0;right:0;width:200px;height:auto;z-index:2;" src="Video/Meditating Monkey.webm"></video>-->
+          <div class="inner container" style="display:flex;flex-direction:column;align-items:center;">
+            <img src="img/author.png" alt="Profile photo of Galib" class="hero-profile" style="width:200px;height:200px;margin-top: 150px; border-radius:50%;object-fit:cover;margin-bottom:32px;box-shadow:0 4px 18px rgba(0,0,0,0.18);display:block;border:3px solid #ffd400;background:#222;">
+            <h1 style="margin-top:0;"> Hello! <span class="accent">I'm Galib.</span></h1>
+            
+            <p style=" font-family:'Oswald', 'Playfair Display', sans-serif;">Art director, character designer, illustrator<br>&amp; 2D animator.</p>
+            <button class="cv-btn" style="margin-bottom:18px;margin-top:40px;">DOW CV</button>
+            <button id="scrollDownBtn" title="Scroll Down" class="scroll-down-btn"><i class="fas fa-arrow-down"></i></button>
+          </div>
+    
+        </section>
+
+        <!-- Projects showcase (three rows) -->
+        <section class="projects">
+
+          <!-- Row 1: 2D Animation -->
+          <div class="proj light" tabindex="0">
+            <div class="inner-row">
+              <div class="copy">
+                <h3 style=" font-family:'Playfair Display', sans-serif;">2D animation</h3>
+                <p style="max-width:420px;  font-family:'Oswald', 'Playfair Display', sans-serif;">Frame-by-frame character animation, expressive timing and visual storytelling for shorts, commercials and game cinematics.</p>
+                  <div style="margin-top:20px;  font-family:'Oswald', 'Playfair Display', sans-serif;">
+                    <a href="#" class="more-btn" id="more-2d">MORE <span class="arrow">›</span></a>
+                  </div>
+                  <div class="modal-overlay" id="modal-2d-overlay" style="display:none;"></div>
+                  <div class="modal-section" id="modal-2d" style="display:none;">
+                    <span class="modal-close" id="close-modal-2d">&times;</span>
+                    <div class="dropdown-content modal-flex-col">
+                      <div class="modal-description-full">
+                        <h2 style="color:#fff;font-family:'Oswald',sans-serif;font-size:2rem;margin-bottom:0;">I'm <span style="color:#ffd400;">Galib</span></h2>
+                        <h3 style="color:#ffd400;font-family:'Oswald',sans-serif;font-size:1.7rem;margin-top:0;margin-bottom:18px;">I'm a <span style="color:#fff;">2D Animator</span></h3>
+                        <p class="modal-desc-text" style="color:#fff;line-height:1.6;font-size:1.08rem;margin-bottom:-15px;">2D animation is another way in which I try to bring to life whatever moves in my or others’ imagination. I love this medium because it gives me the opportunity to not only create the character itself, but the rhythm as well, the movements that make everything believable, lifelike.<br><br>It starts from imagination but it has to feel real in front of your eyes – from the movements to the environment where it actually moves. All elements within a 2D animation need to be coordinated. The different elements of different heights and widths need to work as a whole, to co-exist and make each other perfectly work and move.<br><br>For most of my 2D animations I work in Adobe After Effects program, but I also play around…well, move around in Procreate and Mental Canvas.</p>
+                        <button class="read-more-btn" style="display:none;margin-top:8px;background:transparent;color:#ffd400;border:none;font-size:1rem;cursor:pointer;">Read more</button>
+                      </div>
+                      <div class="modal-video-row">
+                        <div class="video-player">
+                          <iframe id="main-video-2d" width="100%" height="315" src="https://www.youtube.com/embed/1Q8fG0TtVAY" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="dropdown-right">
+                          <div class="playlist-header" style="color:#fff;font-family:'Oswald',sans-serif;font-size:1.1rem;margin-bottom:10px;">2D Animations Portfolio <span style="color:#fff;font-size:0.9rem;float:right;">14 Videos</span></div>
+                          <ul class="video-playlist" id="playlist-2d">
+                            <li class="playlist-item active" data-video="1Q8fG0TtVAY"><span style="color:#ffd400;">ING VELOMOBILE</span> <span class="duration">1:21</span></li>
+                            <li class="playlist-item" data-video="dQw4w9WgXcQ">ING BISTRO DEL ARTE <span class="duration">1:15</span></li>
+                            <li class="playlist-item" data-video="3JZ_D3ELwOQ">DiscoveryEarthHour TVC <span class="duration">0:20</span></li>
+                            <li class="playlist-item" data-video="L_jWHffIx5E">DiscoveryEarthHour Cocktail Fo <span class="duration">0:30</span></li>
+                            <li class="playlist-item" data-video="eY52Zsg-KVI">Telefonul Copilului CurateniaD <span class="duration">4:05</span></li>
+                            <li class="playlist-item" data-video="tVj0ZTS4WF4">Telefonul Copilului DIY <span class="duration">4:17</span></li>
+                            <li class="playlist-item" data-video="hY7m5jjJ9mM">ING Banometru Pre rolls <span class="duration">0:45</span></li>
+                            <li class="playlist-item" data-video="C0DPdy98e4c">OASE Main Title <span class="duration">0:45</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+    
+                  </div>
+    
+    
+              </div>
+
+              <div class="media">
+                <div class="frame">
+                  <img src="img/2d animation.jpg" alt="2D animation preview">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Motion Graphics -->
+          <div class="proj pale" tabindex="0">
+            <div class="inner-row">
+              <div class="copy">
+                <h3 style=" font-family:'Playfair Display', sans-serif;">Motion Graphics</h3>
+                <p style="max-width:420px;  font-family:'Oswald', 'Playfair Display', sans-serif;">Kinetic typography, title sequences and UI motion that sharpen a brand's voice and help communicate ideas quickly and memorably.</p>
+                  <div style="margin-top:20px ; font-family:'Oswald', 'Playfair Display', sans-serif;">
+                    <a href="#" class="more-btn" id="more-motion">MORE <span class="arrow">›</span></a>
+                  </div>
+                  <div class="modal-overlay" id="modal-motion-overlay" style="display:none;"></div>
+                  <div class="modal-section" id="modal-motion" style="display:none;">
+                    <span class="modal-close" id="close-modal-motion">&times;</span>
+                    <div class="dropdown-content modal-flex-col">
+                      <div class="modal-description-full">
+                        <h2 style="color:#fff;font-family:'Oswald',sans-serif;font-size:2rem;margin-bottom:0;">Motion Graphics</h2>
+                        <h3 style="color:#ffd400;font-family:'Oswald',sans-serif;font-size:1.7rem;margin-top:0;margin-bottom:18px;">Dynamic Visual Storytelling</h3>
+                        <p class="modal-desc-text" style="color:#fff;line-height:1.6;font-size:1.08rem;margin-bottom:24px;">Motion graphics combine design, animation, and timing to create engaging visual stories. From kinetic typography to title sequences and UI motion, these elements sharpen a brand's voice and help communicate ideas quickly and memorably.<br><br>Projects include commercial intros, explainer videos, and animated branding assets, all crafted to deliver impact and clarity.</p>
+                        <button class="read-more-btn" style="display:none;margin-top:8px;background:transparent;color:#ffd400;border:none;font-size:1rem;cursor:pointer;">Read more</button>
+                      </div>
+                      <div class="modal-video-row">
+                        <div class="video-player">
+                          <iframe id="main-video-motion" width="100%" height="315" src="https://www.youtube.com/embed/2Vv-BfVoq4g" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="dropdown-right">
+                          <div class="playlist-header" style="color:#fff;font-family:'Oswald',sans-serif;font-size:1.1rem;margin-bottom:10px;">Motion Graphics Portfolio <span style="color:#fff;font-size:0.9rem;float:right;">8 Videos</span></div>
+                          <ul class="video-playlist" id="playlist-motion">
+                            <li class="playlist-item active" data-video="2Vv-BfVoq4g"><span style="color:#ffd400;">Brand Intro</span> <span class="duration">1:10</span></li>
+                            <li class="playlist-item" data-video="fRh_vgS2dFE">Kinetic Typography <span class="duration">0:45</span></li>
+                            <li class="playlist-item" data-video="JGwWNGJdvx8">UI Animation <span class="duration">1:30</span></li>
+                            <li class="playlist-item" data-video="kJQP7kiw5Fk">Explainer Video <span class="duration">2:05</span></li>
+                            <li class="playlist-item" data-video="RgKAFK5djSk">Title Sequence <span class="duration">0:55</span></li>
+                            <li class="playlist-item" data-video="OPf0YbXqDm0">Animated Logo <span class="duration">0:35</span></li>
+                            <li class="playlist-item" data-video="09R8_2nJtjg">Commercial Outro <span class="duration">1:00</span></li>
+                            <li class="playlist-item" data-video="3tmd-ClpJxA">Promo Animation <span class="duration">1:20</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="media">
+                <div class="frame">
+                  <img src="img/motion-graphics.jpg" alt="Motion Graphics preview">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Matte Painting & Photo Retouching -->
+          <div class="proj light" tabindex="0">
+            <div class="inner-row">
+              <div class="copy">
+                <h3 style=" font-family:'Playfair Display', sans-serif;">Matte Paintings &amp; Photo Retouching</h3>
+                <p style="max-width:420px;  font-family:'Oswald', 'Playfair Display', sans-serif;">Environment creation and compositing for films, concept art and promotional images — blending photo and paint for believable scenes.</p>
+                  <div style="margin-top:20px;  font-family:'Oswald', 'Playfair Display', sans-serif;">
+                    <a href="#" class="more-btn" id="more-matte">MORE <span class="arrow">›</span></a>
+                  </div>
+                  <div class="modal-overlay" id="modal-matte-overlay" style="display:none;"></div>
+                  <div class="modal-section" id="modal-matte" style="display:none;">
+                    <span class="modal-close" id="close-modal-matte">&times;</span>
+                    <div class="dropdown-content modal-flex-col">
+                      <div class="modal-description-full">
+                        <h2 style="color:#fff;font-family:'Oswald',sans-serif;font-size:2rem;margin-bottom:0;">Matte Painting &amp; Photo Retouching</h2>
+                        <h3 style="color:#ffd400;font-family:'Oswald',sans-serif;font-size:1.7rem;margin-top:0;margin-bottom:18px;">Digital Environment Creation</h3>
+                        <p class="modal-desc-text" style="color:#fff;line-height:1.6;font-size:1.08rem;margin-bottom:24px;">Matte painting and photo retouching blend photography and digital painting to create believable environments for films, concept art, and promotional images. This skill involves compositing, color grading, and seamless integration of multiple elements to achieve stunning visual effects.<br><br>Projects include film backdrops, concept landscapes, and high-end promotional artwork, all crafted for realism and impact.</p>
+                        <button class="read-more-btn" style="display:none;margin-top:8px;background:transparent;color:#ffd400;border:none;font-size:1rem;cursor:pointer;">Read more</button>
+                      </div>
+                      <div class="modal-video-row">
+                        <div class="video-player">
+                          <iframe id="main-video-matte" width="100%" height="315" src="https://www.youtube.com/embed/8UVNT4wvIGY" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="dropdown-right">
+                          <div class="playlist-header" style="color:#fff;font-family:'Oswald',sans-serif;font-size:1.1rem;margin-bottom:10px;">Matte Painting Portfolio <span style="color:#fff;font-size:0.9rem;float:right;">6 Videos</span></div>
+                          <ul class="video-playlist" id="playlist-matte">
+                            <li class="playlist-item active" data-video="8UVNT4wvIGY"><span style="color:#ffd400;">Film Backdrop</span> <span class="duration">2:10</span></li>
+                            <li class="playlist-item" data-video="pXRviuL6vMY">Concept Landscape <span class="duration">1:45</span></li>
+                            <li class="playlist-item" data-video="ktvTqknDobU">Promotional Artwork <span class="duration">1:30</span></li>
+                            <li class="playlist-item" data-video="YQHsXMglC9A">Digital Compositing <span class="duration">2:05</span></li>
+                            <li class="playlist-item" data-video="09R8_2nJtjg">Color Grading <span class="duration">1:00</span></li>
+                            <li class="playlist-item" data-video="3tmd-ClpJxA">Visual Effects <span class="duration">1:20</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="media">
+                <div class="frame">
+                  <img src="img/digital-matte-painting-service.jpg" alt="Matte Painting preview">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- Contact modal -->
+      <div class="modal-overlay" id="modal-contact-overlay" style="display:none;"></div>
+      <div class="modal-section" id="modal-contact" style="display:none;">
+        <span class="modal-close" id="close-modal-contact">&times;</span>
+        <div class="dropdown-content" style="display:flex;flex-direction:row;gap:28px;align-items:flex-start;">
+          <div class="modal-description-full" style="flex:1;min-width:260px;">
+            <h2 style="color:#fff;font-family:'Oswald',sans-serif;font-size:2rem;margin-bottom:8px;">Contact</h2>
+            <p style="color:#fff;line-height:1.6;font-size:1.08rem;margin-bottom:12px;">Want to work together or have a question? Reach out — I usually reply within 48 hours.</p>
+            <p style="color:#ffd400;font-weight:700;font-size:1.05rem;margin-bottom:6px;">Email: <a href="mailto:animaticecho@gmail.com" style="color:#ffd400">animaticecho@gmail.com</a></p>
+            <p style="color:#ffd400;font-weight:700;font-size:1.05rem;">Phone: <a href="tel:+33665926070" style="color:#ffd400">+880 1886-956598</a></p>
+            <div style="margin-top:30px;">
+              <a href="#" class="cv-btn">DOW CV</a>
+            </div>
+            <div style="margin-top:80px;">
+              <div class="footer-socials" style="justify-content:flex-start;">
+                <a href="https://www.instagram.com/theoutsider927/" aria-label="instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram footer-icon"></i></a>
+                <a href="https://www.linkedin.com/in/md-abdullah-al-galib-shaikot-a399a8268/" aria-label="linkedin" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in footer-icon"></i></a>
+                <a href="https://www.youtube.com/@GalibAbdullah07" aria-label="youtube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube footer-icon"></i></a>
+                <a href="https://wa.me/8801886956598" aria-label="whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp footer-icon"></i></a>
+                <a href="https://www.facebook.com/galib.abdullah.526208" aria-label="facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f footer-icon"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="modal-video-row" style="flex:1;min-width:320px;">
+            <div style="background:#000;border-radius:8px;padding:22px;box-shadow:var(--card-shadow);">
+              <p style="color:#fff;margin:0 0 12px 0;font-weight:700;">Or send a quick message</p>
+              <form id="contact-form" style="display:flex;flex-direction:column;gap:12px; min-width: 350px;">
+                <input type="text" name="name" placeholder="Your name" style="padding:14px;border-radius:8px;border:1px solid #222;background:#111;color:#fff;font-size:1rem;">
+                <input type="email" name="email" placeholder="Your email" style="padding:14px;border-radius:8px;border:1px solid #222;background:#111;color:#fff;font-size:1rem;">
+                <textarea name="message" placeholder="Message" rows="5" style="padding:14px;border-radius:8px;border:1px solid #222;background:#111;color:#fff;font-size:1rem;"></textarea>
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                  <button type="submit" class="more-btn" style="padding:12px 20px;font-size:1rem;">Send</button>
+                </div>
+              </form>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="footer-wrap">
+        <footer class="footer container">
+          <div class="custom-footer-row">
+            <div class="footer-contact">
+              <span class="footer-email">animaticecho@gmail.com</span>
+              <span class="footer-phone">+880 1886-956598</span>
+            </div>
+            <button class="cv-btn">DOW CV</button>
+          </div>
+          <div class="footer-center-text">
+            <div class="footer-copyright">Copyright @GalibAbdullah 2025. All Rights Reserved</div>
+          <!--<div class="footer-email-center">chent@chentsanchez.fr</div>-->
+          </div>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/theoutsider927/" aria-label="instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram footer-icon"></i></a>
+            <a href="https://www.linkedin.com/in/md-abdullah-al-galib-shaikot-a399a8268/" aria-label="linkedin" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in footer-icon"></i></a>
+            <a href="https://www.youtube.com/@GalibAbdullah07" aria-label="youtube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube footer-icon"></i></a>
+            <a href="https://wa.me/8801886956598" aria-label="whatsapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp footer-icon"></i></a>
+            <a href="https://www.facebook.com/galib.abdullah.526208" aria-label="facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f footer-icon"></i></a>
+          </div>
+        </footer>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Go to Top Button -->
+  <button id="goTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    // Hide navbar when footer is visible and show shadow effect
+    function checkFooterVisibility() {
+      var navbar = document.querySelector('.topbar');
+      var footer = document.querySelector('.footer-wrap');
+      var animatedBg = document.querySelector('.animated-bg');
+      if (!navbar || !footer || !animatedBg) return;
+      var footerRect = footer.getBoundingClientRect();
+      var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      // If any part of the footer is visible in the viewport
+      if (footerRect.top < windowHeight && footerRect.bottom > 0) {
+        navbar.style.display = 'none';
+        animatedBg.classList.add('footer-visible');
+      } else {
+        navbar.style.display = '';
+        animatedBg.classList.remove('footer-visible');
+      }
+    }
+    window.addEventListener('scroll', checkFooterVisibility);
+    window.addEventListener('resize', checkFooterVisibility);
+    window.addEventListener('DOMContentLoaded', checkFooterVisibility);
+    // Hide yellow cursor on button hover
+    document.querySelectorAll('button, a.more-btn, .topbar a, .footer-socials a').forEach(function(btn) {
+      btn.addEventListener('mouseenter', function() {
+        cursorInner.style.opacity = '0';
+      });
+      btn.addEventListener('mouseleave', function() {
+        cursorInner.style.opacity = '1';
+      });
+    });
+
+    // Responsive modal description: show 'Read more' button if needed
+    function setupReadMore() {
+      document.querySelectorAll('.modal-description-full').forEach(function(desc) {
+        var p = desc.querySelector('.modal-desc-text');
+        var btn = desc.querySelector('.read-more-btn');
+        if (!p || !btn) return;
+        // Only show on small screens
+        if (window.innerWidth <= 650) {
+          btn.style.display = 'inline-block';
+          desc.classList.remove('expanded');
+          btn.textContent = 'Read more';
+          btn.onclick = function() {
+            if (desc.classList.contains('expanded')) {
+              desc.classList.remove('expanded');
+              btn.textContent = 'Read more';
+            } else {
+              desc.classList.add('expanded');
+              btn.textContent = 'Show less';
+            }
+          };
+        } else {
+          btn.style.display = 'none';
+          desc.classList.add('expanded');
+        }
+      });
+    }
+    window.addEventListener('resize', setupReadMore);
+    window.addEventListener('DOMContentLoaded', setupReadMore);
+    // Improved custom animated cursor
+    const cursorOuter = document.querySelector('.custom-cursor-outer');
+    const cursorInner = document.querySelector('.custom-cursor-inner');
+    let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+    let outerX = mouseX, outerY = mouseY;
+    document.addEventListener('mousemove', function(e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // Center yellow circle on pointer
+      cursorInner.style.left = (mouseX - 8) + 'px';
+      cursorInner.style.top = (mouseY - 8) + 'px';
+    });
+    function animateCursor() {
+      outerX += (mouseX - outerX) * 0.18;
+      outerY += (mouseY - outerY) * 0.18;
+      // Center orange circle on pointer
+      cursorOuter.style.left = (outerX - 24) + 'px';
+      cursorOuter.style.top = (outerY - 24) + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    // Navbar button scroll functionality
+    document.querySelector('.topbar a[href="#"]').onclick = function(e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.querySelector('.topbar a[href="#projects"]').onclick = function(e) {
+      e.preventDefault();
+      const projectsSection = document.querySelector('.projects');
+      if (projectsSection) {
+        projectsSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    document.querySelector('.topbar a[href="#contact"]').onclick = function(e) {
+      e.preventDefault();
+      var modal = document.getElementById('modal-contact');
+      var overlay = document.getElementById('modal-contact-overlay');
+      if (modal && overlay) {
+        modal.style.display = 'block';
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        // focus first input if present
+        var firstInput = modal.querySelector('input, textarea, a');
+        if (firstInput) firstInput.focus();
+      } else {
+        // fallback: scroll to footer
+        const footerSection = document.querySelector('.footer-wrap');
+        if (footerSection) {
+          footerSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+    // Modal for Matte Painting
+    document.getElementById('more-matte').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('modal-matte').style.display = 'block';
+      document.getElementById('modal-matte-overlay').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    };
+    document.getElementById('close-modal-matte').onclick = function() {
+      document.getElementById('modal-matte').style.display = 'none';
+      document.getElementById('modal-matte-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    document.getElementById('modal-matte-overlay').onclick = function() {
+      document.getElementById('modal-matte').style.display = 'none';
+      document.getElementById('modal-matte-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    // Playlist logic for Matte Painting
+    document.querySelectorAll('#playlist-matte .playlist-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('#playlist-matte .playlist-item').forEach(function(i){i.classList.remove('active');});
+        item.classList.add('active');
+        const videoId = item.getAttribute('data-video');
+        document.getElementById('main-video-matte').src = 'https://www.youtube.com/embed/' + videoId;
+      });
+    });
+    // Modal for Motion Graphics
+    document.getElementById('more-motion').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('modal-motion').style.display = 'block';
+      document.getElementById('modal-motion-overlay').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    };
+    document.getElementById('close-modal-motion').onclick = function() {
+      document.getElementById('modal-motion').style.display = 'none';
+      document.getElementById('modal-motion-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    document.getElementById('modal-motion-overlay').onclick = function() {
+      document.getElementById('modal-motion').style.display = 'none';
+      document.getElementById('modal-motion-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    // Playlist logic for Motion Graphics
+    document.querySelectorAll('#playlist-motion .playlist-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('#playlist-motion .playlist-item').forEach(function(i){i.classList.remove('active');});
+        item.classList.add('active');
+        const videoId = item.getAttribute('data-video');
+        document.getElementById('main-video-motion').src = 'https://www.youtube.com/embed/' + videoId;
+      });
+    });
+    // Modal for 2D Animation
+    document.getElementById('more-2d').onclick = function(e) {
+      e.preventDefault();
+      document.getElementById('modal-2d').style.display = 'block';
+      document.getElementById('modal-2d-overlay').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    };
+    document.getElementById('close-modal-2d').onclick = function() {
+      document.getElementById('modal-2d').style.display = 'none';
+      document.getElementById('modal-2d-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    document.getElementById('modal-2d-overlay').onclick = function() {
+      document.getElementById('modal-2d').style.display = 'none';
+      document.getElementById('modal-2d-overlay').style.display = 'none';
+      document.body.style.overflow = '';
+    };
+    // Playlist logic for 2D Animation
+    document.querySelectorAll('#playlist-2d .playlist-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        document.querySelectorAll('#playlist-2d .playlist-item').forEach(function(i){i.classList.remove('active');});
+        item.classList.add('active');
+        const videoId = item.getAttribute('data-video');
+        document.getElementById('main-video-2d').src = 'https://www.youtube.com/embed/' + videoId;
+      });
+    });
+    // Modal: contact close handlers and form submit
+    (function(){
+      var closeBtn = document.getElementById('close-modal-contact');
+      var overlay = document.getElementById('modal-contact-overlay');
+      var modal = document.getElementById('modal-contact');
+      function closeContact() {
+        if (modal) modal.style.display = 'none';
+        if (overlay) overlay.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+      if (closeBtn) closeBtn.onclick = closeContact;
+      if (overlay) overlay.onclick = closeContact;
+      // close on ESC
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeContact(); });
+      // form submit -> mailto fallback
+      var form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var name = encodeURIComponent(form.name.value || '');
+          var email = encodeURIComponent(form.email.value || '');
+          var message = encodeURIComponent(form.message.value || '');
+          var subject = encodeURIComponent('Contact from website - ' + (name || email));
+          var body = encodeURIComponent('Name: ' + (name || '') + '\nEmail: ' + (email || '') + '\n\n' + (message || ''));
+          window.location.href = 'mailto:animaticecho@gmail.com?subject=' + subject + '&body=' + body;
+        });
+      }
+    })();
+    // Show/hide button on scroll
+    const goTopBtn = document.getElementById('goTopBtn');
+    window.addEventListener('scroll', function() {
+      goTopBtn.style.display = (window.scrollY > 300) ? 'block' : 'none';
+    });
+    // Scroll to top on click
+    goTopBtn.onclick = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    // Scroll down button functionality
+    const scrollDownBtn = document.getElementById('scrollDownBtn');
+    if (scrollDownBtn) {
+      scrollDownBtn.onclick = function() {
+        const projectsSection = document.querySelector('.projects');
+        if (projectsSection) {
+          projectsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+    }
+  </script>
+  <script>
+    // Animated background interactions (particles & click ripples)
+    (function(){
+      const bg = document.querySelector('.animated-bg');
+      if (!bg) return;
+      document.addEventListener('mousemove', (e) => {
+        if (Math.random() > 0.96) {
+          const particle = document.createElement('div');
+          particle.style.position = 'absolute';
+          particle.style.left = (e.clientX - 2) + 'px';
+          particle.style.top = (e.clientY - 2) + 'px';
+          particle.style.width = '4px';
+          particle.style.height = '4px';
+          particle.style.background = 'rgba(255,204,0,0.8)';
+          particle.style.borderRadius = '50%';
+          particle.style.pointerEvents = 'none';
+          particle.style.zIndex = '0';
+          bg.appendChild(particle);
+          const angle = Math.random() * Math.PI * 2;
+          const velocity = 2 + Math.random() * 3;
+          let x = 0, y = 0; let opacity = 1;
+          const animate = () => {
+            x += Math.cos(angle) * velocity;
+            y += Math.sin(angle) * velocity;
+            opacity -= 0.02;
+            particle.style.transform = `translate(${x}px, ${y}px)`;
+            particle.style.opacity = opacity;
+            if (opacity > 0) requestAnimationFrame(animate); else particle.remove();
+          };
+          animate();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        const ripple = document.createElement('div');
+        ripple.style.position = 'absolute';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        ripple.style.width = '10px';
+        ripple.style.height = '10px';
+        ripple.style.border = '2px solid rgba(255,204,0,0.6)';
+        ripple.style.borderRadius = '50%';
+        ripple.style.transform = 'translate(-50%, -50%)';
+        ripple.style.pointerEvents = 'none';
+        ripple.style.zIndex = '0';
+        bg.appendChild(ripple);
+        let scale = 1; let opacity = 1;
+        const expand = () => {
+          scale += 0.5; opacity -= 0.02;
+          ripple.style.transform = `translate(-50%, -50%) scale(${scale})`;
+          ripple.style.opacity = opacity;
+          if (opacity > 0) requestAnimationFrame(expand); else ripple.remove();
+        };
+        expand();
+      });
+    })();
+  </script>
+</body>
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</html>
+    
